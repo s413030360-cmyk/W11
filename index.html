@@ -66,6 +66,24 @@
       padding: 0 20px;
     }
 
+    /* Top District Ribbon */
+    .district-bar {
+      background-color: var(--text);
+      color: #f7efe4;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-align: center;
+      padding: 5px 16px;
+      line-height: 1.4;
+    }
+
+    .district-bar .star {
+      color: #f0c27b;
+      margin: 0 6px;
+      font-size: 0.72rem;
+    }
+
     /* Sticky Navbar */
     .site-header {
       position: sticky;
@@ -1202,6 +1220,10 @@
   </style>
 </head>
 <body>
+  <div class="district-bar" role="region" aria-label="所屬商圈">
+    <span class="star" aria-hidden="true">★</span>星星商圈<span class="star" aria-hidden="true">★</span>
+  </div>
+
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-link" href="#top">
@@ -1226,7 +1248,7 @@
             <span class="eyebrow">純貓專屬・全預約制美容工作室</span>
             <h1>咪咪貓貓</h1>
             <div class="hero-desc">
-              <p>我們是一間開在住宅區的貓咪專門美容工作室，全場無犬隻干擾，一次只接一隻貓咪，不關籠、不趕時間。</p>
+              <p>你好！我們是一間開在住宅區的貓咪專門美容工作室，全場無犬隻干擾，一次只接一隻貓咪，不關籠、不趕時間。</p>
               <p>怕生、容易緊張、年紀大，或是第一次出門美容的貓主子，都能依照牠的步調慢慢來。</p>
             </div>
             <ul class="tag-list" aria-label="服務特色">
@@ -1545,6 +1567,7 @@
       <p>營業時間：週二到週日 10:00–19:00，週一公休</p>
       <p>預約電話：0900-000-000｜LINE：@mimimaomao（示範用，不是真的）</p>
       <p>※ 本頁面為虛構店家與市場行情參考試算，僅供課堂練習使用。</p>
+      <p style="margin-top: 10px; font-weight: 700; color: var(--text);">製作：momo</p>
     </div>
   </footer>
 
