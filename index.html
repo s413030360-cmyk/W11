@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>咪咪貓貓｜貓咪專門美容工作室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-warm: #f3ece2;
+      --surface-soft: #f7f1e8;
+      --surface-care: #ebf7f8;
+      --text: #382d26;
+      --text-muted: #6e5d50;
+      --accent: #b36a43;
+      --accent-hover: #945432;
+      --accent-soft: rgba(179, 106, 67, 0.11);
+      --accent-teal: #3e96a3;
+      --accent-teal-dark: #256d79;
+      --border: #e6dacb;
+      --border-care: #bfe3e8;
+      --shadow-sm: 0 4px 14px rgba(56, 45, 38, 0.05);
+      --shadow-md: 0 10px 28px rgba(56, 45, 38, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --max-w: 1100px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.93);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(230, 218, 203, 0.85);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 62px;
+      padding: 8px 0;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      font-family: "Noto Serif TC", "PingFang TC", serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background-color: var(--surface-warm);
+      color: var(--text);
+      outline: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #fffdf9 0%, #f6ede1 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(26px, 5vw, 46px);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: clamp(24px, 4vw, 44px);
+      align-items: center;
+    }
+
+    .hero-photo-card {
+      margin-top: 22px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-photo-card .media-trigger {
+      background: #eee7dd;
+    }
+
+    .hero-photo-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border-top: 1px solid #f0e6d9;
+    }
+
+    .hero-photo-caption strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-family: "Noto Serif TC", "PingFang TC", serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+
+    .hero-desc {
+      margin: 0 0 20px;
+      font-size: clamp(0.98rem, 2vw, 1.06rem);
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    .hero-desc p {
+      margin: 0 0 8px;
+    }
+
+    .hero-desc p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tag-list li {
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Info Box */
+    .info-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-panel-title {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 10px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 0 0 20px;
+    }
+
+    .info-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 0.95rem;
+    }
+
+    .info-label {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .info-value {
+      color: var(--text-muted);
+    }
+
+    .info-value strong {
+      color: var(--text);
+    }
+
+    .demo-note {
+      display: block;
+      font-size: 0.79rem;
+      color: #8c7a6b;
+      margin-top: 2px;
+    }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background-color: var(--surface-warm);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 34px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-family: "Noto Serif TC", "PingFang TC", serif;
+      font-size: clamp(1.5rem, 3.6vw, 2.05rem);
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    .section-header p {
+      margin: 0 auto;
+      max-width: 660px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Cards */
+    .panel-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 4vw, 32px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .step-group {
+      margin-bottom: 22px;
+    }
+
+    .step-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .option-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .option-grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 54px;
+      padding: 11px 12px;
+      text-align: left;
+      background-color: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent);
+      background-color: #fdf9f4;
+    }
+
+    .opt-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .opt-btn.is-active {
+      background-color: #fdf3eb;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(179, 106, 67, 0.16);
+    }
+
+    .opt-btn .opt-label {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .opt-btn .opt-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .opt-btn.center {
+      text-align: center;
+      align-items: center;
+    }
+
+    /* Result Box */
+    .result-box {
+      background: linear-gradient(155deg, #fffaf4 0%, #f6ebdd 100%);
+      border: 1.5px solid #decbb6;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .price-display {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .price-currency {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .price-number {
+      font-family: "Noto Serif TC", "PingFang TC", serif;
+      font-size: clamp(2.1rem, 4.5vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--accent);
+    }
+
+    .price-unit {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .selection-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 14px;
+    }
+
+    .sel-chip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .included-list {
+      margin: 0 0 16px;
+      padding: 12px 14px 12px 30px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(230, 218, 203, 0.85);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .result-note {
+      margin: 0 0 14px;
+      font-size: 0.8rem;
+      color: #7d6b5d;
+      line-height: 1.6;
+    }
+
+    .result-duration {
+      font-size: 0.86rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      border: 1px solid rgba(230, 218, 203, 0.85);
+      margin-bottom: 14px;
+    }
+
+    /* Full Market Price Table */
+    .table-wrap {
+      margin-top: 24px;
+      border-top: 1px dashed var(--border);
+      padding-top: 22px;
+    }
+
+    .table-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .table-title-row h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .table-title-row span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    table.price-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    table.price-table th,
+    table.price-table td {
+      padding: 12px 14px;
+      text-align: center;
+      border-bottom: 1px solid #efe5d9;
+      border-right: 1px solid #f5eee6;
+    }
+
+    table.price-table th:last-child,
+    table.price-table td:last-child {
+      border-right: 0;
+    }
+
+    table.price-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.price-table thead th {
+      background-color: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.price-table tbody th {
+      background-color: #fcfaf6;
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.price-table td {
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    table.price-table td:hover {
+      background-color: #fcf4ec;
+      color: var(--text);
+    }
+
+    table.price-table td.is-selected {
+      background-color: #f9e8d8;
+      color: var(--accent-hover);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .addon-list {
+      margin: 16px 0 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .addon-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .addon-list strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .addon-list span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Personality Matcher */
+    .personality-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .mood-btn {
+      appearance: none;
+      width: 100%;
+      padding: 14px 10px;
+      background-color: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .mood-btn:hover {
+      border-color: var(--accent);
+      background-color: #fdf9f4;
+    }
+
+    .mood-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mood-btn.is-active {
+      background-color: #fdf3eb;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(179, 106, 67, 0.16);
+    }
+
+    .mood-emoji {
+      font-size: 1.7rem;
+      line-height: 1.1;
+    }
+
+    .mood-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .mood-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .method-card {
+      background: linear-gradient(145deg, #fffdf9 0%, #f6efe6 100%);
+      border: 1.5px solid #decbb6;
+      border-radius: var(--radius-md);
+      padding: clamp(20px, 3.5vw, 28px);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .method-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .method-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .method-head h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .method-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      margin-top: 4px;
+    }
+
+    .method-desc {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .method-highlight {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .method-highlight strong {
+      color: var(--accent);
+    }
+
+    .method-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .detail-box .detail-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .detail-box p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Booking Summary Banner */
+    .summary-banner {
+      margin-top: 22px;
+      background-color: var(--text);
+      color: #fdf8f2;
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .summary-text .summary-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: #e4c1a8;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .summary-text p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .summary-text strong {
+      color: #ffd9ba;
+    }
+
+    .copy-btn {
+      min-height: 46px;
+      padding: 10px 20px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      background-color: #c77b51;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* Care Section */
+    .care-section {
+      padding: 34px 0 60px;
+    }
+
+    .care-wrapper {
+      background-color: var(--surface-care);
+      border: 1px solid var(--border-care);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4.5vw, 40px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .care-wrapper .section-header h2 {
+      color: var(--accent-teal-dark);
+    }
+
+    .care-wrapper .section-header p {
+      color: #3f666e;
+    }
+
+    .care-image-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #fff;
+      border: 1px solid var(--border-care);
+      box-shadow: var(--shadow-sm);
+      max-width: 900px;
+      margin: 0 auto 22px;
+    }
+
+    .media-trigger {
+      display: block;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: #e5f3f5;
+      cursor: zoom-in;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-trigger img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.35s ease;
+    }
+
+    .media-trigger:hover img {
+      transform: scale(1.015);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(37, 109, 121, 0.82);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      pointer-events: none;
+    }
+
+    .care-tips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .care-tip {
+      background-color: #fff;
+      border: 1px solid var(--border-care);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .care-tip h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--accent-teal-dark);
+    }
+
+    .care-tip p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #466268;
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface-warm);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .site-footer strong {
+      font-family: "Noto Serif TC", "PingFang TC", serif;
+      font-size: 1.08rem;
+      color: var(--text);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .site-footer p {
+      margin: 4px 0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(24, 18, 14, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: min(96vw, 1100px);
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      background: #fff;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-pill);
+      background: rgba(30, 22, 18, 0.72);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-close:focus-visible {
+      background: rgba(255, 255, 255, 0.2);
+      outline: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 300;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-card,
+      .calc-grid,
+      .method-card {
+        grid-template-columns: 1fr;
+      }
+
+      .result-box {
+        position: static;
+      }
+
+      .personality-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .addon-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .option-grid.cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .option-grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .care-tips {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 0 15px;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 10px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .nav-links a {
+        font-size: 0.86rem;
+        padding: 5px 9px;
+      }
+
+      .hero {
+        padding: 20px 0 18px;
+      }
+
+      .hero-card {
+        padding: 22px 18px;
+        border-radius: 16px;
+      }
+
+      .info-panel {
+        padding: 18px 16px;
+      }
+
+      .info-item {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .cta-row,
+      .option-grid.cols-2,
+      .addon-list {
+        grid-template-columns: 1fr;
+      }
+
+      .personality-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .summary-banner {
+        padding: 18px 16px;
+      }
+
+      .copy-btn {
+        width: 100%;
+      }
+
+      .section {
+        padding: 24px 0;
+      }
+
+      .care-section {
+        padding: 24px 0 42px;
+      }
+
+      .care-wrapper {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#top">
+        <span class="brand-icon" aria-hidden="true">🐱</span>
+        咪咪貓貓
+      </a>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#top">工作室介紹</a>
+        <a href="#pricing">價目試算</a>
+        <a href="#personality">個性配對</a>
+        <a href="#care">美容後照護</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Top Section: Store Name, Intro, Hours & Phone -->
+    <section class="hero" aria-label="店家介紹與預約資訊">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="eyebrow">純貓專屬・全預約制美容工作室</span>
+            <h1>咪咪貓貓</h1>
+            <div class="hero-desc">
+              <p>我們是一間開在住宅區的貓咪專門美容工作室，全場無犬隻干擾，一次只接一隻貓咪，不關籠、不趕時間。</p>
+              <p>怕生、容易緊張、年紀大，或是第一次出門美容的貓主子，都能依照牠的步調慢慢來。</p>
+            </div>
+            <ul class="tag-list" aria-label="服務特色">
+              <li>純貓環境・零狗吠壓力</li>
+              <li>一對一溫和美容</li>
+              <li>過程可拍照回報給飼主</li>
+            </ul>
+          </div>
+
+          <aside class="info-panel" aria-label="營業時間與預約資訊">
+            <h2 class="info-panel-title">營業時間與預約</h2>
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-label">營業時間</span>
+                <span class="info-value">週二到週日 10:00–19:00<br />週一公休</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">預約電話</span>
+                <span class="info-value">
+                  <strong>0900-000-000</strong>
+                  <span class="demo-note">（示範用，不是真的）</span>
+                </span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">LINE</span>
+                <span class="info-value">
+                  <strong>@mimimaomao</strong>
+                  <span class="demo-note">（示範用，不是真的）</span>
+                </span>
+              </div>
+            </div>
+            <div class="cta-row">
+              <a class="btn-primary" href="#pricing">試算價格</a>
+              <a class="btn-secondary" href="tel:0900000000">電話預約</a>
+            </div>
+          </aside>
+        </div>
+
+        <figure class="hero-photo-card" style="margin: 22px 0 0;">
+          <button
+            class="media-trigger"
+            type="button"
+            data-full="./cat-photo.jpg"
+            data-alt="咪咪貓貓美容作品照：洗護吹整後蓬鬆柔順的奶油色貓咪"
+            aria-label="放大檢視貓咪美容作品照"
+          >
+            <img src="./cat-photo.jpg" alt="咪咪貓貓美容作品照：洗護吹整後蓬鬆柔順的奶油色貓咪" />
+            <span class="zoom-hint" style="background: rgba(56, 45, 38, 0.78);">點擊放大</span>
+          </button>
+          <figcaption class="hero-photo-caption">
+            <span><strong>美容作品照</strong>｜低噪音吹整後，毛髮蓬鬆柔順、眼神放鬆安心的奶油貓咪</span>
+            <span>點擊圖片可放大檢視</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive Pricing: Weight + Coat Length -> Taiwan Market Price -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="pricing-title">體重 × 毛長 價格試算</h2>
+          <p>依台灣貓咪專門美容現行市場行情設計，選擇服務項目、毛長與體重，立即查看參考價格。</p>
+        </div>
+
+        <div class="panel-card">
+          <div class="calc-grid">
+            <div>
+              <!-- Step 1: Service -->
+              <div class="step-group">
+                <p class="step-title"><span class="step-num">1</span>選擇服務項目</p>
+                <div class="option-grid cols-2" id="serviceOptions" role="group" aria-label="服務項目">
+                  <button type="button" class="opt-btn is-active" data-service="bath">
+                    <span class="opt-label">基礎洗澡（小美容）</span>
+                    <span class="opt-sub">含剪指甲、清耳、眼周、腳底毛與屁股毛</span>
+                  </button>
+                  <button type="button" class="opt-btn" data-service="groom">
+                    <span class="opt-label">洗澡＋剃毛／造型（大美容）</span>
+                    <span class="opt-sub">基礎洗澡全套＋全身修剪或剃毛造型</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 2: Coat Length -->
+              <div class="step-group">
+                <p class="step-title"><span class="step-num">2</span>選擇毛長類型</p>
+                <div class="option-grid cols-3" id="coatOptions" role="group" aria-label="毛長類型">
+                  <button type="button" class="opt-btn is-active" data-coat="short">
+                    <span class="opt-label">短毛貓</span>
+                    <span class="opt-sub">米克斯、暹羅、孟加拉</span>
+                  </button>
+                  <button type="button" class="opt-btn" data-coat="thick">
+                    <span class="opt-label">厚毛／中長毛</span>
+                    <span class="opt-sub">英短、美短、曼赤肯、折耳</span>
+                  </button>
+                  <button type="button" class="opt-btn" data-coat="long">
+                    <span class="opt-label">長毛貓</span>
+                    <span class="opt-sub">布偶、波斯、金吉拉、緬因</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3: Weight -->
+              <div class="step-group">
+                <p class="step-title"><span class="step-num">3</span>選擇貓咪體重</p>
+                <div class="option-grid cols-4" id="weightOptions" role="group" aria-label="貓咪體重">
+                  <button type="button" class="opt-btn center" data-weight="w1">
+                    <span class="opt-label">4 kg 以下</span>
+                    <span class="opt-sub">輕巧小型</span>
+                  </button>
+                  <button type="button" class="opt-btn center is-active" data-weight="w2">
+                    <span class="opt-label">4–6 kg</span>
+                    <span class="opt-sub">標準體型</span>
+                  </button>
+                  <button type="button" class="opt-btn center" data-weight="w3">
+                    <span class="opt-label">6–8 kg</span>
+                    <span class="opt-sub">偏大體型</span>
+                  </button>
+                  <button type="button" class="opt-btn center" data-weight="w4">
+                    <span class="opt-label">8 kg 以上</span>
+                    <span class="opt-sub">大型／巨型</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Price Result -->
+            <aside class="result-box" aria-live="polite">
+              <div class="result-label">市場行情預估費用</div>
+              <div class="price-display">
+                <span class="price-currency">NT$</span>
+                <span class="price-number" id="calcPrice">850</span>
+                <span class="price-unit">元</span>
+              </div>
+              <div class="selection-chips" id="calcChips">
+                <span class="sel-chip">基礎洗澡</span>
+                <span class="sel-chip">短毛貓</span>
+                <span class="sel-chip">4–6 kg</span>
+              </div>
+              <div class="result-duration" id="calcDuration">
+                預估服務時間：約 60–90 分鐘
+              </div>
+              <ul class="included-list" id="includedList">
+                <li>剪指甲、清耳朵、眼周清潔</li>
+                <li>剃腳底毛與肛門周邊屁股毛</li>
+                <li>溫和去油洗護與低噪音吹整</li>
+              </ul>
+              <p class="result-note" id="personalityPriceNote">
+                ※ 實際費用仍會依現場毛量、打結程度及貓咪配合度確認。
+              </p>
+              <a class="btn-primary" style="width: 100%;" href="#personality">接著選貓咪個性 →</a>
+            </aside>
+          </div>
+
+          <!-- Full Reference Table -->
+          <div class="table-wrap">
+            <div class="table-title-row">
+              <h3 id="tableHeading">完整價目對照表｜基礎洗澡（小美容）</h3>
+              <span>點擊表格內任一價格也可直接切換選項</span>
+            </div>
+            <div class="table-scroll">
+              <table class="price-table" id="priceTable">
+                <thead>
+                  <tr>
+                    <th>毛長 ＼ 體重</th>
+                    <th>4 kg 以下</th>
+                    <th>4–6 kg</th>
+                    <th>6–8 kg</th>
+                    <th>8 kg 以上</th>
+                  </tr>
+                </thead>
+                <tbody id="priceTableBody"></tbody>
+              </table>
+            </div>
+
+            <ul class="addon-list" aria-label="常見加價項目">
+              <li>
+                <strong>毛髮嚴重打結（拆結）</strong>
+                <span>NT$ 100 – 600</span>
+              </li>
+              <li>
+                <strong>安心保定費（防衛／兇貓）</strong>
+                <span>NT$ 500 起</span>
+              </li>
+              <li>
+                <strong>除蚤／藥浴／深層 SPA</strong>
+                <span>NT$ 200 – 1,200</span>
+              </li>
+              <li>
+                <strong>單項剪指甲／清耳朵</strong>
+                <span>NT$ 150</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Personality -> Grooming Method -->
+    <section class="section" id="personality" aria-labelledby="personality-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="personality-title">選貓咪個性 → 專屬美容方式</h2>
+          <p>每隻貓咪的個性不同，點選最符合主子平時模樣的個性，看看我們會怎麼溫柔陪伴完成美容。</p>
+        </div>
+
+        <div class="panel-card">
+          <div class="personality-grid" id="personalityOptions" role="group" aria-label="貓咪個性選擇">
+            <button type="button" class="mood-btn" data-mood="calm">
+              <span class="mood-emoji" aria-hidden="true">😺</span>
+              <span class="mood-name">親人淡定派</span>
+              <span class="mood-sub">天使貓・配合度高</span>
+            </button>
+            <button type="button" class="mood-btn is-active" data-mood="shy">
+              <span class="mood-emoji" aria-hidden="true">🙈</span>
+              <span class="mood-name">害羞慢熟派</span>
+              <span class="mood-sub">怕生・容易發抖</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="active">
+              <span class="mood-emoji" aria-hidden="true">😼</span>
+              <span class="mood-name">好奇好動派</span>
+              <span class="mood-sub">扭扭蟲・愛探索</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="spicy">
+              <span class="mood-emoji" aria-hidden="true">😾</span>
+              <span class="mood-name">敏感防衛派</span>
+              <span class="mood-sub">哈氣・不愛被摸</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="senior">
+              <span class="mood-emoji" aria-hidden="true">🐾</span>
+              <span class="mood-name">高齡／首次</span>
+              <span class="mood-sub">銀髮貓・初體驗</span>
+            </button>
+          </div>
+
+          <article class="method-card" id="methodCard" aria-live="polite">
+            <div>
+              <div class="method-head">
+                <div class="method-icon" id="methodIcon" aria-hidden="true">🙈</div>
+                <div>
+                  <h3 id="methodTitle">害羞慢熟派</h3>
+                  <span class="method-badge" id="methodBadge">慢步調・分段減壓美容</span>
+                </div>
+              </div>
+              <p class="method-desc" id="methodTrait"></p>
+              <p class="method-highlight" id="methodApproach"></p>
+            </div>
+            <div class="method-details">
+              <div class="detail-box">
+                <div class="detail-label">建議流程與安排</div>
+                <p id="methodFlow"></p>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">貼心準備與費用說明</div>
+                <p id="methodNote"></p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Combined Booking Summary -->
+          <div class="summary-banner">
+            <div class="summary-text">
+              <div class="summary-eyebrow">你的預約試算摘要</div>
+              <p id="bookingSummaryText"></p>
+            </div>
+            <button type="button" class="copy-btn" id="copyBookingBtn">複製預約訊息</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Section: Care Card -->
+    <section class="care-section" id="care" aria-labelledby="care-title">
+      <div class="container">
+        <div class="care-wrapper">
+          <div class="section-header">
+            <h2 id="care-title">美容後照護</h2>
+            <p>帶貓咪回家後，特別是剃毛或洗完澡當天，別忘了留意這三件小事（點擊圖片可放大）。</p>
+          </div>
+
+          <div class="care-image-box">
+            <button
+              class="media-trigger"
+              type="button"
+              data-full="./cat-care.jpg"
+              data-alt="貓咪剃毛後三件事衛教卡：避免曬太陽、注意保暖、不要抓癢"
+              aria-label="放大檢視貓咪美容後照護衛教卡"
+            >
+              <img src="./cat-care.jpg" alt="貓咪剃毛後三件事衛教卡：避免曬太陽、注意保暖、不要抓癢" />
+              <span class="zoom-hint">點擊放大</span>
+            </button>
+          </div>
+
+          <div class="care-tips" aria-label="照護重點">
+            <div class="care-tip">
+              <h3>避免曬太陽</h3>
+              <p>剃毛後皮膚脆弱，窗邊直曬或外出都需遠離烈日，以免曬傷。</p>
+            </div>
+            <div class="care-tip">
+              <h3>注意保暖</h3>
+              <p>毛髮能調節體溫，剃毛後容易著涼，請準備溫暖安靜的休息角落。</p>
+            </div>
+            <div class="care-tip">
+              <h3>不要抓癢</h3>
+              <p>剃毛後皮膚敏感易癢，必要時佩戴軟式頭套或透氣衣物防止抓傷感染。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>咪咪貓貓｜貓咪專門美容工作室</strong>
+      <p>營業時間：週二到週日 10:00–19:00，週一公休</p>
+      <p>預約電話：0900-000-000｜LINE：@mimimaomao（示範用，不是真的）</p>
+      <p>※ 本頁面為虛構店家與市場行情參考試算，僅供課堂練習使用。</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <button class="lightbox-close" type="button" id="lightboxClose" aria-label="關閉預覽">關閉 ✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">已複製預約訊息</div>
+
+  <script>
+    (function () {
+      const SERVICE_LABELS = {
+        bath: "基礎洗澡（小美容）",
+        groom: "洗澡＋剃毛／造型（大美容）",
+      };
+
+      const COAT_LABELS = {
+        short: "短毛貓",
+        thick: "厚毛／中長毛",
+        long: "長毛貓",
+      };
+
+      const WEIGHT_LABELS = {
+        w1: "4 kg 以下",
+        w2: "4–6 kg",
+        w3: "6–8 kg",
+        w4: "8 kg 以上",
+      };
+
+      // Taiwan cat grooming market reference prices (NT$)
+      const PRICE_MATRIX = {
+        bath: {
+          short: { w1: 700, w2: 850, w3: 1000, w4: 1200 },
+          thick: { w1: 850, w2: 1000, w3: 1200, w4: 1400 },
+          long: { w1: 1000, w2: 1200, w3: 1450, w4: 1700 },
+        },
+        groom: {
+          short: { w1: 1200, w2: 1400, w3: 1600, w4: 1800 },
+          thick: { w1: 1400, w2: 1600, w3: 1850, w4: 2100 },
+          long: { w1: 1650, w2: 1900, w3: 2200, w4: 2500 },
+        },
+      };
+
+      const INCLUDED_ITEMS = {
+        bath: [
+          "剪指甲、清耳朵、眼周清潔",
+          "剃腳底毛與肛門周邊屁股毛",
+          "溫和去油洗護與低噪音吹整",
+        ],
+        groom: [
+          "包含基礎洗澡所有護理項目",
+          "全身修剪／剃毛或局部造型",
+          "視皮膚與毛況保留安全毛長",
+        ],
+      };
+
+      const DURATION_MAP = {
+        bath: {
+          short: "約 60–80 分鐘",
+          thick: "約 75–95 分鐘",
+          long: "約 90–120 分鐘",
+        },
+        groom: {
+          short: "約 90–110 分鐘",
+          thick: "約 100–130 分鐘",
+          long: "約 120–150 分鐘",
+        },
+      };
+
+      const PERSONALITIES = {
+        calm: {
+          emoji: "😺",
+          name: "親人淡定派",
+          badge: "溫和順洗・完整護理",
+          trait: "個性穩定、不怕陌生環境，對水聲與吹風機適應度良好，屬於讓美容師融化的天使貓。",
+          approach: "<strong>美容方式：</strong>採溫和手洗＋低噪音手吹造型，依標準順序順暢完成全套清潔與梳整，並保留舒適的互動摸摸時間。",
+          flow: "可自由預約基礎洗澡或大美容造型；全程拍照回報進度，讓飼主看看主子放鬆的可愛模樣。",
+          note: "無需額外保定費。若現場發現深層打結，會先拍照溝通後再評估拆結。",
+          feeHint: "",
+        },
+        shy: {
+          emoji: "🙈",
+          name: "害羞慢熟派",
+          badge: "慢步調・分段減壓美容",
+          trait: "平時在家很乖巧，但到新環境容易縮起來、耳朵貼平或輕微發抖，需要較多安全感。",
+          approach: "<strong>美容方式：</strong>入室後先給 10–15 分鐘自由探索，採靜音低壓操作與「分段休息」吹整，並鋪設止滑巾與安撫布降低緊張感。",
+          flow: "純貓空間、一次只接一隻，全程不關籠等待。若是第一次來訪，建議先從基礎洗澡建立信任。",
+          note: "視貓咪當下情緒彈性調整步驟，不強迫完成單一細節；不另加收保定費。",
+          feeHint: "",
+        },
+        active: {
+          emoji: "😼",
+          name: "好奇好動派",
+          badge: "輕快節奏・零食轉移注意力",
+          trait: "對每樣工具都充滿好奇，洗一半會想站起來張望、甩水或扭來扭去，活力滿滿。",
+          approach: "<strong>美容方式：</strong>採柔韌式輕保定搭配肉泥／小零食分段安撫，動作快、穩、輕，優先處理指甲與腳底毛等需要精細的部位。",
+          flow: "吹毛階段搭配低音烘箱輔助與手工梳整，減少長時間站立焦躁，縮短整體滯留時間。",
+          note: "無需額外保定費。歡迎飼主自備貓咪平時最愛吃的肉泥或小點心，安撫效果更好！",
+          feeHint: "",
+        },
+        spicy: {
+          emoji: "😾",
+          name: "敏感防衛派",
+          badge: "安全第一・減壓保定與停損原則",
+          trait: "非常介意被碰肚子、後腿或尾巴，緊張時可能哈氣、低吼或出爪防禦，需要專業且穩定的處理。",
+          approach: "<strong>美容方式：</strong>穩妥安全保定＋視情況配戴透氣防咬頭套／保定包，改採「低刺激減壓順序」，每完成一步即休息觀察壓力值。",
+          flow: "堅持安全第一、絕不硬撐。若貓咪情緒超過負荷，會立即暫停並通知飼主，改以分段方式處理。",
+          note: "若需雙人協助安全保定，會於預約或現場評估後另收「安心保定費 NT$500 起」。",
+          feeHint: "（若需雙人保定，另加安心保定費 NT$500 起）",
+        },
+        senior: {
+          emoji: "🐾",
+          name: "高齡／首次美容",
+          badge: "低體力負擔・重點優先護理",
+          trait: "7 歲以上熟齡銀髮貓，或是人生第一次出門洗澡的小貓與成貓，需要特別留意體力與壓力變化。",
+          approach: "<strong>美容方式：</strong>採溫水減壓速洗與重點清潔優先，盡量減少抬手、翻身與長時間站立，全程留意呼吸頻率與保暖，洗後立即擦乾休息。",
+          flow: "建議第一次先預約基礎洗澡評估適應度；過程會適時拍短片或照片向飼主報平安。",
+          note: "預約時請務必先告知年齡、是否有心血管／關節病史或正在服用的藥物，讓我們做好最周全的準備。",
+          feeHint: "",
+        },
+      };
+
+      const state = {
+        service: "bath",
+        coat: "short",
+        weight: "w2",
+        mood: "shy",
+      };
+
+      const calcPriceEl = document.getElementById("calcPrice");
+      const calcChipsEl = document.getElementById("calcChips");
+      const calcDurationEl = document.getElementById("calcDuration");
+      const includedListEl = document.getElementById("includedList");
+      const personalityPriceNoteEl = document.getElementById("personalityPriceNote");
+      const tableHeadingEl = document.getElementById("tableHeading");
+      const priceTableBodyEl = document.getElementById("priceTableBody");
+
+      const methodIconEl = document.getElementById("methodIcon");
+      const methodTitleEl = document.getElementById("methodTitle");
+      const methodBadgeEl = document.getElementById("methodBadge");
+      const methodTraitEl = document.getElementById("methodTrait");
+      const methodApproachEl = document.getElementById("methodApproach");
+      const methodFlowEl = document.getElementById("methodFlow");
+      const methodNoteEl = document.getElementById("methodNote");
+      const bookingSummaryTextEl = document.getElementById("bookingSummaryText");
+
+      function formatPrice(num) {
+        return num.toLocaleString("zh-Hant-TW");
+      }
+
+      function setActiveButtons(containerId, attr, value) {
+        document.querySelectorAll(`#${containerId} button`).forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset[attr] === value);
+        });
+      }
+
+      function renderPriceTable() {
+        const matrix = PRICE_MATRIX[state.service];
+        tableHeadingEl.textContent = `完整價目對照表｜${SERVICE_LABELS[state.service]}`;
+
+        const rows = ["short", "thick", "long"]
+          .map((coatKey) => {
+            const cells = ["w1", "w2", "w3", "w4"]
+              .map((wKey) => {
+                const isSelected = coatKey === state.coat && wKey === state.weight;
+                return `<td class="${isSelected ? "is-selected" : ""}" data-coat="${coatKey}" data-weight="${wKey}" title="點選 ${COAT_LABELS[coatKey]}・${WEIGHT_LABELS[wKey]}">NT$ ${formatPrice(matrix[coatKey][wKey])}</td>`;
+              })
+              .join("");
+            return `<tr><th scope="row">${COAT_LABELS[coatKey]}</th>${cells}</tr>`;
+          })
+          .join("");
+
+        priceTableBodyEl.innerHTML = rows;
+      }
+
+      function renderAll() {
+        setActiveButtons("serviceOptions", "service", state.service);
+        setActiveButtons("coatOptions", "coat", state.coat);
+        setActiveButtons("weightOptions", "weight", state.weight);
+        setActiveButtons("personalityOptions", "mood", state.mood);
+
+        const price = PRICE_MATRIX[state.service][state.coat][state.weight];
+        const mood = PERSONALITIES[state.mood];
+
+        calcPriceEl.textContent = formatPrice(price);
+        calcChipsEl.innerHTML = [
+          SERVICE_LABELS[state.service].replace(/（.*）/, ""),
+          COAT_LABELS[state.coat],
+          WEIGHT_LABELS[state.weight],
+        ]
+          .map((label) => `<span class="sel-chip">${label}</span>`)
+          .join("");
+
+        calcDurationEl.textContent = `預估服務時間：${DURATION_MAP[state.service][state.coat]}`;
+        includedListEl.innerHTML = INCLUDED_ITEMS[state.service]
+          .map((item) => `<li>${item}</li>`)
+          .join("");
+
+        if (state.mood === "spicy") {
+          personalityPriceNoteEl.textContent =
+            "※ 你目前選擇「敏感防衛派」，若現場需雙人保定，可能另加安心保定費 NT$500 起。";
+        } else {
+          personalityPriceNoteEl.textContent =
+            "※ 實際費用仍會依現場毛量、打結程度及貓咪配合度確認。";
+        }
+
+        methodIconEl.textContent = mood.emoji;
+        methodTitleEl.textContent = mood.name;
+        methodBadgeEl.textContent = mood.badge;
+        methodTraitEl.textContent = mood.trait;
+        methodApproachEl.innerHTML = mood.approach;
+        methodFlowEl.textContent = mood.flow;
+        methodNoteEl.textContent = mood.note;
+
+        bookingSummaryTextEl.innerHTML =
+          `<strong>${SERVICE_LABELS[state.service]}</strong>｜${COAT_LABELS[state.coat]}・${WEIGHT_LABELS[state.weight]}｜市場行情約 <strong>NT$ ${formatPrice(price)}</strong>${mood.feeHint ? " " + mood.feeHint : ""}<br />` +
+          `貓咪個性：<strong>${mood.name}</strong> → 對應「${mood.badge}」`;
+
+        renderPriceTable();
+      }
+
+      document.getElementById("serviceOptions").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-service]");
+        if (!btn) return;
+        state.service = btn.dataset.service;
+        renderAll();
+      });
+
+      document.getElementById("coatOptions").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-coat]");
+        if (!btn) return;
+        state.coat = btn.dataset.coat;
+        renderAll();
+      });
+
+      document.getElementById("weightOptions").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-weight]");
+        if (!btn) return;
+        state.weight = btn.dataset.weight;
+        renderAll();
+      });
+
+      priceTableBodyEl.addEventListener("click", (e) => {
+        const td = e.target.closest("td[data-coat][data-weight]");
+        if (!td) return;
+        state.coat = td.dataset.coat;
+        state.weight = td.dataset.weight;
+        renderAll();
+      });
+
+      document.getElementById("personalityOptions").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-mood]");
+        if (!btn) return;
+        state.mood = btn.dataset.mood;
+        renderAll();
+      });
+
+      // Copy Booking Message
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 2200);
+      }
+
+      document.getElementById("copyBookingBtn").addEventListener("click", async () => {
+        const price = PRICE_MATRIX[state.service][state.coat][state.weight];
+        const mood = PERSONALITIES[state.mood];
+        const text =
+          `嗨！我想預約「咪咪貓貓」貓咪專門美容：\n` +
+          `・服務項目：${SERVICE_LABELS[state.service]}\n` +
+          `・毛長／體重：${COAT_LABELS[state.coat]}／${WEIGHT_LABELS[state.weight]}\n` +
+          `・試算金額：約 NT$ ${formatPrice(price)}${mood.feeHint}\n` +
+          `・貓咪個性：${mood.name}（${mood.badge}）`;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("已複製預約訊息，可直接貼到 LINE 預約！");
+        } catch (err) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("已複製預約訊息！");
+        }
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const closeBtn = document.getElementById("lightboxClose");
+
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || "";
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightboxImg.src = "";
+        lightboxImg.alt = "";
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll(".media-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openLightbox(btn.dataset.full, btn.dataset.alt);
+        });
+      });
+
+      closeBtn.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+          closeLightbox();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
